@@ -11,23 +11,7 @@
   font: 590 clamp(50px, 6vw, 68px)/1 var(--luka-font-serif);
   letter-spacing: -.045em;
 }
-.intro h1 > span:first-child { color: var(--luka-accent-text); }
-.topic {
-  display: block;
-  margin: 5px 0 11px;
-  font: 500 clamp(18px, 2.2vw, 25px)/1.35 var(--luka-font-sans);
-  letter-spacing: -.026em;
-  text-wrap: balance;
-}
-.byline {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 2px 18px;
-  font-size: 14px;
-}
-.byline .ongoing { margin: 0; }
+.intro h1 span { color: var(--luka-accent-text); }
 
 /* The two smaller diagrams have the same source height. */
 .figures {
@@ -36,7 +20,7 @@
   gap: 40px 24px;
 }
 figure { margin: 0; position: relative; }
-figure:nth-child(-n + 2) { grid-column: 1 / -1; }
+figure:nth-child(-n + 2), figure:last-child { grid-column: 1 / -1; }
 figure img {
   display: block;
   width: 100%;
@@ -133,8 +117,6 @@ body.theme-luka .zoomed .canvas img {
 @media (max-width: 680px) {
   #project { padding-inline: 16px; padding-bottom: 36px; }
   .intro { margin: 30px auto 22px; }
-  .topic { margin: 6px 0 11px; }
-  .byline { flex-direction: column; }
   .figures { grid-template-columns: minmax(0, 1fr); gap: 27px; }
   body.theme-luka figure a { font-size: 14px; margin-top: 8px; }
   .viewer-bar { padding: 8px; gap: 0; }
