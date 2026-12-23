@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>GeoTrek · Visual Research</title>
-  <meta name="description" content="GeoTrek studies camera control and scene consistency in video world models. Explore the research goals through an illustrated camera path.">
+  <title>GeoTrek: Reinforcing Video World Models with Streaming Geometry</title>
+  <meta name="description" content="Camera-controlled video generation with GeoTrek. Explore the original figures for the model architecture, streaming geometry and GeoPO training.">
   <meta name="referrer" content="no-referrer">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#faf9f7">
@@ -12,8 +12,8 @@
   <link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48 64x64">
   <link rel="icon" type="image/svg+xml" href="../assets/emblem.svg">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="GeoTrek · Visual Research">
-  <meta property="og:description" content="GeoTrek studies camera control and scene consistency in video world models. Explore the research goals through an illustrated camera path.">
+  <meta property="og:title" content="GeoTrek: Reinforcing Video World Models with Streaming Geometry">
+  <meta property="og:description" content="Camera-controlled video generation with GeoTrek. Explore the original figures for the model architecture, streaming geometry and GeoPO training.">
   <meta property="og:url" content="https://lich226.github.io/geotrek/">
   <meta property="og:image" content="https://lich226.github.io/assets/emblem.png">
   <meta property="og:image:width" content="600">
@@ -32,9 +32,9 @@
   <link rel="preload" href="../assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../assets/css/theme-luka.css?v=2">
   <link rel="stylesheet" href="../assets/css/projects.css?v=6">
-  <link rel="stylesheet" href="project.css">
+  <link rel="stylesheet" href="project.css?v=2">
   <script src="../assets/js/theme.js" defer></script>
-  <script src="viewer.js" defer></script>
+  <script src="viewer.js?v=2" defer></script>
 </head>
 
 <body class="theme-luka">
@@ -58,49 +58,82 @@
 
   <main id="project">
     <header class="intro">
-      <h1>Geo<span>Trek</span></h1>
-      <p class="topic">Camera control and scene consistency in video world models</p>
+      <h1 aria-label="GeoTrek: Reinforcing Video World Models with Streaming Geometry">
+        Geo<span>Trek</span>
+        <span class="topic">Reinforcing Video World Models with Streaming Geometry</span>
+      </h1>
       <div class="byline">
         <span class="authors"><strong>Zijing Qin</strong> (first author)</span>
         <span class="status ongoing">Under review at CVPR 2027</span>
       </div>
     </header>
 
-    <figure>
-      <div class="panorama" id="panorama">
-        <div class="landscape">
-          <img src="canyon.webp" width="2172" height="724" fetchpriority="high" draggable="false"
-               alt="An illustrated canyon with a distant mesa framed by a sandstone arch on the left, a winding river in the center and twin rock spires on the right.">
-          <div class="viewfinder" aria-hidden="true"></div>
-        </div>
-      </div>
-      <div class="controls" hidden>
-        <button type="button" id="play" class="action">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v16l13-8Z"/></svg>
-          <span>Play path</span>
-        </button>
-        <input type="range" id="position" min="0" max="100" step="1" value="0"
-               aria-label="Camera position" aria-controls="panorama">
-        <button type="button" id="reset" class="action" aria-label="Reset">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 6M3 4v7h7"/></svg><span>Reset</span>
-        </button>
-      </div>
-      <figcaption>
-        <strong>Concept illustration.</strong>
-        <span id="hint" hidden>Drag the frame or play the path to explore the drawing.</span>
-      </figcaption>
-    </figure>
+    <section class="figures" aria-label="Paper figures">
+      <figure>
+        <img src="figures/generation.webp" width="2560" height="1502" fetchpriority="high"
+             alt="Each row pairs an input image and a camera trajectory with four generated frames. The scenes show a tree in a meadow, a sunlit living room, a mountain range and a kitchen.">
+        <figcaption>
+          <a href="figures/generation.webp" aria-label="Enlarge Camera-controlled video generation">
+            <span>Camera-controlled video generation</span>
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg>
+          </a>
+        </figcaption>
+      </figure>
 
-    <section class="goals" aria-label="Research goals">
-      <div>
-        <h2>Camera control</h2>
-        <p>Can a video world model follow a planned camera path from the stone arch, across the river, to the twin spires?</p>
-      </div>
-      <div>
-        <h2>Scene consistency</h2>
-        <p>When the camera pans back from the spires, will the arch still frame the same distant mesa?</p>
-      </div>
+      <figure>
+        <img src="figures/architecture.webp" width="2740" height="1246" loading="lazy"
+             alt="Diagram of the two stages of Streaming Latent2Geometry adapter training, GeoPO training with cached history, and autoregressive video generation.">
+        <figcaption>
+          <a href="figures/architecture.webp" aria-label="Enlarge GeoTrek architecture">
+            <span>GeoTrek architecture</span>
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg>
+          </a>
+        </figcaption>
+      </figure>
+
+      <figure>
+        <img src="figures/geometry.webp" width="1673" height="1680" loading="lazy"
+             alt="GeoTrek reuses a shared history to optimize the current video chunk. The L2G adapter maps video latents directly to the geometry decoder.">
+        <figcaption>
+          <a href="figures/geometry.webp" aria-label="Enlarge Optimization and geometry readout">
+            <span>Optimization and geometry readout</span>
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg>
+          </a>
+        </figcaption>
+      </figure>
+
+      <figure>
+        <img src="figures/geopo.webp" width="1509" height="1680" loading="lazy"
+             alt="Sampled prediction errors perturb the history. GeoPO scores the next chunk on camera motion, consistency with earlier views and visual quality.">
+        <figcaption>
+          <a href="figures/geopo.webp" aria-label="Enlarge GeoPO training and rewards">
+            <span>GeoPO training and rewards</span>
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg>
+          </a>
+        </figcaption>
+      </figure>
     </section>
   </main>
+
+  <dialog id="viewer" aria-labelledby="figure-title">
+    <div class="viewer-bar">
+      <span id="figure-title" aria-live="polite"></span>
+      <button type="button" id="previous" aria-label="Previous figure" title="Previous figure">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg>
+      </button>
+      <button type="button" id="next" aria-label="Next figure" title="Next figure">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>
+      </button>
+      <button type="button" id="zoom" aria-label="Zoom in" title="Zoom in">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6"/><path class="plus" d="M10 7v6"/></svg>
+      </button>
+      <button type="button" id="close" aria-label="Close figure" title="Close figure" autofocus>
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="canvas">
+      <img alt="">
+    </div>
+  </dialog>
 </body>
 </html>

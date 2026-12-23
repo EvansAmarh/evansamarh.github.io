@@ -4,8 +4,8 @@
 
 ## Editing the page
 
-- Edit the overview, projects and paper link in `index.html`. The public profile uses the name LICH. Keep GeoTrek limited to its public summary.
-- Edit the [GeoTrek preview](https://lich226.github.io/geotrek/) in `geotrek/index.html`. It shares the homepage theme. Its viewer moves a frame across one original AI-generated illustration, `geotrek/canyon.webp`. Keep paper files, figures and technical details out of this repository.
+- Edit the overview, projects and paper link in `index.html`. The public profile uses the name LICH.
+- The [GeoTrek project page](https://lich226.github.io/geotrek/) lives in `geotrek/index.html`. It displays the paper title and four original figures from `geotrek/figures/`. Each image opens at full resolution with or without JavaScript. Keep the review PDF out of the site.
 - The layout and color palette live in `assets/css/theme-luka.css`. Project styles live in `assets/css/projects.css`.
 - The profile uses `assets/avatar.webp`. Project thumbnails in `assets/thumbnails/` are original AI-generated illustrations. The **Paper** link opens the [TexTailor preprint](https://arxiv.org/abs/2609.39335). Link previews use the site emblem.
 
