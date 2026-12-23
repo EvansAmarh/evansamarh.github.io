@@ -55,6 +55,9 @@ article {
   height: auto;
   border-radius: 10px;
 }
+.thumbnail-link { display: block; justify-self: center; }
+body.theme-luka .section-body h3 a { color: inherit; }
+body.theme-luka .section-body h3 a:hover { color: var(--luka-accent-text); }
 article + article {
   margin-top: 28px;
   padding-top: 28px;
@@ -100,6 +103,7 @@ body.theme-luka:has(#textailor:target) a[href="#textailor"] {
 }
 .paper-title span { white-space: nowrap; }
 .authors { color: var(--luka-secondary); }
+body.theme-luka #geotrek .authors { margin: 4px 0 0; }
 .authors > * { white-space: nowrap; }
 body.theme-luka .authors strong {
   color: var(--luka-heading);
@@ -122,13 +126,13 @@ body.theme-luka .authors strong {
   transition: background-color .2s, color .2s, border-color .2s;
 }
 .action svg { width: 17px; height: 17px; }
-body.theme-luka .section-body .paper {
+body.theme-luka .section-body .action {
   background: var(--luka-accent-text);
   border-color: transparent;
   text-decoration: none;
   color: var(--luka-bg);
 }
-body.theme-luka .section-body .paper:hover {
+body.theme-luka .section-body .action:hover {
   background: color-mix(in srgb, var(--luka-accent-text) 84%, var(--luka-heading));
 }
 
@@ -185,5 +189,5 @@ body.theme-luka .section-body .paper:hover {
   body.theme-luka .sidebar { position: static; padding: 0; height: auto; }
   body.theme-luka .content { margin: 0; padding-top: 0; }
   article { break-inside: avoid; }
-  body.theme-luka .section-body .paper { padding: 0; background: transparent; color: inherit; }
+  body.theme-luka .section-body .action { padding: 0; background: transparent; color: inherit; }
 }
