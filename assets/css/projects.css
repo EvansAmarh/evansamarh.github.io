@@ -99,7 +99,12 @@ body.theme-luka:has(#textailor:target) a[href="#textailor"] {
   text-wrap: balance;
 }
 .paper-title span { white-space: nowrap; }
-.project-desc { color: var(--luka-secondary); text-wrap: pretty; }
+.project-desc, .authors { color: var(--luka-secondary); text-wrap: pretty; }
+.authors > * { white-space: nowrap; }
+body.theme-luka .authors strong {
+  color: var(--luka-heading);
+  font-weight: 700;
+}
 .links, .action {
   display: flex;
   align-items: center;
