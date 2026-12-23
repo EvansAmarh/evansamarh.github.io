@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>GeoTrek</title>
-  <meta name="description" content="GeoTrek figures showing camera-controlled video generation, model architecture, training and indoor scene comparisons.">
+  <meta name="description" content="GeoTrek generates video from a single image and a 3D camera path. Watch four generated scenes and explore the model’s training and architecture.">
   <meta name="referrer" content="no-referrer">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#faf9f7">
@@ -13,7 +13,7 @@
   <link rel="icon" type="image/svg+xml" href="../assets/emblem.svg">
   <meta property="og:type" content="website">
   <meta property="og:title" content="GeoTrek">
-  <meta property="og:description" content="GeoTrek figures showing camera-controlled video generation, model architecture, training and indoor scene comparisons.">
+  <meta property="og:description" content="GeoTrek generates video from a single image and a 3D camera path. Watch four generated scenes and explore the model’s training and architecture.">
   <meta property="og:url" content="https://lich226.github.io/geotrek/">
   <meta property="og:image" content="https://lich226.github.io/assets/emblem.png">
   <meta property="og:image:width" content="600">
@@ -32,8 +32,9 @@
   <link rel="preload" href="../assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../assets/css/theme-luka.css?v=2">
   <link rel="stylesheet" href="../assets/css/projects.css?v=7">
-  <link rel="stylesheet" href="project.css?v=3">
+  <link rel="stylesheet" href="project.css?v=4">
   <script src="../assets/js/theme.js" defer></script>
+  <script src="clips.js" defer></script>
   <script src="viewer.js?v=2" defer></script>
 </head>
 
@@ -59,11 +60,42 @@
   <main id="project">
     <header class="intro">
       <h1>Geo<span>Trek</span></h1>
+      <p>GeoTrek turns a single image into a video that follows a 3D camera path while preserving the layout of the scene.</p>
     </header>
+
+    <section class="examples" aria-label="Generated videos">
+      <video id="clip" width="640" height="360" controls muted playsinline preload="none"
+             src="clips/ridge.mp4" poster="clips/ridge.webp"
+             aria-label="The camera pans right across sunlit peaks, revealing a valley.">
+        <a href="clips/ridge.mp4">Watch the mountain video</a>
+      </video>
+      <div class="scenes" role="group" aria-label="Choose a scene">
+        <a href="clips/ridge.mp4" aria-controls="clip" aria-current="true"
+           data-description="The camera pans right across sunlit peaks, revealing a valley.">
+          <img src="clips/ridge.webp" width="640" height="360" alt="">
+          <span>Ridgeline<small>Pan right</small></span>
+        </a>
+        <a href="clips/sunroom.mp4" aria-controls="clip"
+           data-description="The view pans left past a dog asleep on the sofa and toward the garden.">
+          <img src="clips/sunroom.webp" width="640" height="360" alt="">
+          <span>Sunroom<small>Pan left</small></span>
+        </a>
+        <a href="clips/meadow.mp4" aria-controls="clip"
+           data-description="A solitary tree shifts across the frame as the grass moves in the breeze.">
+          <img src="clips/meadow.webp" width="640" height="360" alt="">
+          <span>Meadow<small>Pass a lone tree</small></span>
+        </a>
+        <a href="clips/kitchen.mp4" aria-controls="clip"
+           data-description="The camera moves past the countertop toward the oven and an open doorway.">
+          <img src="clips/kitchen.webp" width="640" height="360" alt="">
+          <span>Kitchen<small>Move forward</small></span>
+        </a>
+      </div>
+    </section>
 
     <section class="figures" aria-label="Paper figures">
       <figure>
-        <img src="figures/generation.webp" width="2560" height="1502" fetchpriority="high"
+        <img src="figures/generation.webp" width="2560" height="1502" loading="lazy"
              alt="Each row pairs an input image and a camera trajectory with four generated frames. The scenes show a tree in a meadow, a sunlit living room, a mountain range and a kitchen.">
         <figcaption>
           <a href="figures/generation.webp" aria-label="Enlarge Camera-controlled video generation">
@@ -72,6 +104,11 @@
           </a>
         </figcaption>
       </figure>
+
+      <div class="method">
+        <h2>How it works</h2>
+        <p>During training, GeoTrek checks each new video segment against the requested camera path and the 3D geometry of earlier views. Once trained, it can generate video without reconstructing the scene in 3D.</p>
+      </div>
 
       <figure>
         <img src="figures/architecture.webp" width="2740" height="1246" loading="lazy"
@@ -84,7 +121,7 @@
         </figcaption>
       </figure>
 
-      <figure>
+      <figure class="paired">
         <img src="figures/geometry.webp" width="1673" height="1680" loading="lazy"
              alt="GeoTrek reuses a shared history to optimize the current video chunk. The L2G adapter maps video latents directly to the geometry decoder.">
         <figcaption>
@@ -95,7 +132,7 @@
         </figcaption>
       </figure>
 
-      <figure>
+      <figure class="paired">
         <img src="figures/geopo.webp" width="1509" height="1680" loading="lazy"
              alt="Sampled prediction errors perturb the history. GeoPO scores the next chunk on camera motion, consistency with earlier views and visual quality.">
         <figcaption>

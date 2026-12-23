@@ -12,6 +12,80 @@
   letter-spacing: -.045em;
 }
 .intro h1 span { color: var(--luka-accent-text); }
+.intro p {
+  max-width: 660px;
+  margin: 10px auto 0;
+  font-size: clamp(16px, 1.75vw, 19px);
+  line-height: 1.55;
+  letter-spacing: -.015em;
+  text-wrap: balance;
+}
+
+.examples {
+  display: grid;
+  grid-template-columns: minmax(0, 2.15fr) minmax(0, 1fr);
+  gap: 22px;
+  align-items: center;
+  margin-bottom: 38px;
+}
+#clip {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  background: #111;
+  border-radius: 10px;
+}
+#clip:fullscreen { border-radius: 0; }
+.scenes {
+  display: grid;
+  grid-template-rows: repeat(4, 1fr);
+  gap: 6px;
+  align-self: stretch;
+}
+body.theme-luka .scenes a {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 5px 9px;
+  font-weight: 600;
+  color: var(--luka-heading);
+  border-radius: 9px;
+  line-height: 1.4;
+}
+.scenes img {
+  width: 41%;
+  height: auto;
+  border-radius: 6px;
+}
+.scenes small {
+  display: block;
+  margin-top: 4px;
+  color: var(--luka-secondary);
+  font-weight: 430;
+}
+body.theme-luka .scenes a:hover { background-color: var(--luka-hairline); }
+body.theme-luka .scenes a[aria-current] {
+  background-color: var(--luka-accent-soft);
+  color: var(--luka-accent-text);
+}
+.scenes a[aria-current] img {
+  outline: 2px solid var(--luka-accent-text);
+  outline-offset: 2px;
+}
+
+.method {
+  grid-column: 1 / -1;
+  padding-top: 34px;
+  border-top: 1px solid var(--luka-hairline);
+  margin-bottom: -16px;
+}
+.method h2 {
+  margin: 0 0 9px;
+  font: 590 32px/1.2 var(--luka-font-serif);
+  letter-spacing: -.025em;
+}
+.method p { margin: 0; text-wrap: pretty; }
 
 /* The two smaller diagrams have the same source height. */
 .figures {
@@ -19,8 +93,8 @@
   grid-template-columns: minmax(0, 1673fr) minmax(0, 1509fr);
   gap: 40px 24px;
 }
-figure { margin: 0; position: relative; }
-figure:nth-child(-n + 2), figure:last-child { grid-column: 1 / -1; }
+figure { grid-column: 1 / -1; margin: 0; position: relative; }
+figure.paired { grid-column: auto; }
 figure img {
   display: block;
   width: 100%;
@@ -113,11 +187,33 @@ body.theme-luka .zoomed .canvas img {
 }
 @media (max-width: 900px) {
   #project { padding-inline: 20px; }
+  .examples { gap: 14px; }
+  body.theme-luka .scenes a { gap: 10px; font-size: 15px; }
+}
+@media (max-width: 760px) {
+  .examples { grid-template-columns: minmax(0, 1fr); margin-bottom: 28px; }
+  .scenes {
+    grid-template-rows: auto;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    padding-inline: 3px;
+  }
+  body.theme-luka .scenes a {
+    flex-direction: column;
+    gap: 7px;
+    padding: 0;
+    font-size: clamp(12px, 3.5vw, 15px);
+  }
+  body.theme-luka .scenes a:is(:hover, [aria-current]) { background: none; }
+  .scenes img { width: 100%; }
+  .scenes small { display: none; }
 }
 @media (max-width: 680px) {
   #project { padding-inline: 16px; padding-bottom: 36px; }
   .intro { margin: 30px auto 22px; }
   .figures { grid-template-columns: minmax(0, 1fr); gap: 27px; }
+  .method { padding-top: 24px; margin-bottom: -7px; }
+  .method h2 { font-size: 27px; }
   body.theme-luka figure a { font-size: 14px; margin-top: 8px; }
   .viewer-bar { padding: 8px; gap: 0; }
   #figure-title { margin-left: 4px; font-size: 13px; }
@@ -125,6 +221,6 @@ body.theme-luka .zoomed .canvas img {
 }
 @media print {
   #project { padding: 0; }
-  #viewer { display: none !important; }
+  #viewer, .examples { display: none !important; }
   figure { break-inside: avoid; }
 }
