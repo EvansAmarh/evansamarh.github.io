@@ -115,7 +115,7 @@ h2::before { content:""; width:.32rem; height:.94em; background:linear-gradient(
 #projects-title { margin-bottom:1.25rem }
 .project {
   display:grid;
-  grid-template-columns:36% 1fr;
+  grid-template-columns:1fr;
   align-items:center;
   padding:1.25rem;
   gap:clamp(1.5rem,3vw,2.15rem);
@@ -126,22 +126,6 @@ h2::before { content:""; width:.32rem; height:.94em; background:linear-gradient(
   scroll-margin-top:.6rem;
 }
 .project + .project { margin-top:1.28rem }
-.visual {
-  isolation:isolate;
-  overflow:hidden;
-  border-radius:.78rem;
-  aspect-ratio:1.875;
-  background:var(--tint);
-  width:100%;
-  position:relative;
-}
-.visual::after { position:absolute; inset:0; content:""; border-radius:inherit; box-shadow:inset 0 0 0 1px #1c254710; pointer-events:none }
-.visual img { width:100%; height:100%; object-fit:cover }
-.triptych { display:grid; grid-template-columns:repeat(3,1fr); gap:2px; background:var(--card) }
-.triptych > div { min-width:0; min-height:0; overflow:hidden; background:#eae9e5 }
-.triptych > div:first-child img { object-fit:contain; background:linear-gradient(#ebeae6,#ebeae6) }
-.triptych .frame img { width:400%; max-width:none; object-position:12.5% center }
-.triptych .final img { transform:translateX(-75%); object-position:87.5% center }
 .info { padding:.45rem 1.3rem .45rem 0 }
 h3 { font-weight:710; font-size:1.65rem; line-height:1.25; letter-spacing:-.03em }
 .project-title { gap:.85rem; flex-wrap:wrap }
@@ -192,7 +176,6 @@ figcaption { font-size:.92rem; font-weight:620; margin-bottom:.4rem }
   .summary { font-size:1.04rem }
   .info { padding:0 .25rem 0 0 }
   .info p { font-size:1rem }
-  .visual { aspect-ratio:1.6 }
   .actions { margin-top:.95rem }
   .surface { width:49%; margin-left:-1% }
 }
@@ -211,7 +194,6 @@ figcaption { font-size:.92rem; font-weight:620; margin-bottom:.4rem }
   .summary { margin-top:.9rem; font-size:1.02rem; max-width:100% }
   .surface { position:static; width:100%; margin:0; height:clamp(9rem,43vw,12rem); display:block; margin-top:.8rem }
   .project { grid-template-columns:1fr; padding:1rem; gap:1rem; border-radius:1rem }
-  .visual { aspect-ratio:1.9 }
   .info { padding:0 .2rem .3rem }
   .info p { margin-top:.4rem; line-height:1.55 }
   h2 { font-size:1.35rem; gap:.6rem }
@@ -220,7 +202,6 @@ figcaption { font-size:.92rem; font-weight:620; margin-bottom:.4rem }
   .project + .project { margin-top:1.12rem }
   .button { min-height:2.65rem; font-size:.9rem; padding:.58rem .85rem }
   #projects { padding-bottom:2.5rem }
-  .triptych > div:first-child img { object-fit:cover }
   dialog { width:min(95vw,32rem); max-height:94dvh }
   .gallery { padding:1.1rem }
   .guide { font-size:1rem; margin-bottom:1rem }

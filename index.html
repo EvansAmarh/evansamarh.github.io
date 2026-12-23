@@ -15,7 +15,7 @@
       if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark';
     } catch {}
   </script>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=2">
   <script src="research.js" defer></script>
 </head>
 <body id="overview">
@@ -47,9 +47,6 @@
     <section id="projects" aria-labelledby="projects-title">
       <h2 id="projects-title">Featured Projects</h2>
       <article id="geotrek" class="project">
-        <div class="visual terrain">
-          <img src="assets/landscape.svg" width="720" height="400" alt="Illustration of mountain peaks overlooking an alpine lake.">
-        </div>
         <div class="info">
           <h3>GeoTrek</h3>
           <p>Can a video world model preserve the layout of a scene as the camera moves through it?</p>
@@ -60,11 +57,6 @@
       </article>
 
       <article id="textailor" class="project">
-        <div class="visual triptych" role="img" aria-label="A floral dress, the original video frame, and the virtual try-on result.">
-          <div><img src="assets/textailor/floral-garment.jpg" width="354" height="472" alt=""></div>
-          <div class="frame"><img src="assets/textailor/floral-input.jpg" width="1417" height="472" alt=""></div>
-          <div class="frame final"><img src="assets/textailor/floral-result.jpg" width="1417" height="472" alt=""></div>
-        </div>
         <div class="info">
           <div class="project-title"><h3>TexTailor</h3><span class="venue">arXiv 2026</span></div>
           <p>TexTailor brings virtual try-on to video, preserving fabric textures and patterns as the wearer moves.</p>
