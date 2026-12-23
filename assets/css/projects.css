@@ -100,12 +100,12 @@ body.theme-luka:has(#textailor:target) a[href="#textailor"] {
 }
 .paper-title span { white-space: nowrap; }
 .project-desc { color: var(--luka-secondary); text-wrap: pretty; }
-.links, .action, .choices, .gallery-heading, .close {
+.links, .action {
   display: flex;
   align-items: center;
 }
-.links { margin-top: 15px; gap: 12px; flex-wrap: wrap; }
-.action, .choices button {
+.links { margin-top: 15px; }
+.action {
   background: transparent;
   border: 1px solid color-mix(in srgb, var(--luka-secondary) 32%, transparent);
   border-radius: 8px;
@@ -126,57 +126,6 @@ body.theme-luka .section-body .paper {
 body.theme-luka .section-body .paper:hover {
   background: color-mix(in srgb, var(--luka-accent-text) 84%, var(--luka-heading));
 }
-.results:hover, .choices button:hover, .close:hover {
-  color: var(--luka-accent-text);
-  border-color: var(--luka-accent);
-  background: var(--luka-accent-soft);
-}
-
-/* The comparison is available only when explicitly opened. */
-html:has(dialog[open]) { overflow: hidden; }
-dialog {
-  width: min(94vw, 920px, 124vh);
-  max-width: none;
-  max-height: 93dvh;
-  padding: 0;
-  border: 0;
-  border-radius: 16px;
-  background: var(--luka-bg);
-  color: var(--luka-text);
-  overscroll-behavior: contain;
-}
-dialog::backdrop { background: rgb(23 21 17 / 59%); }
-.gallery { padding: 28px 32px; }
-.gallery-heading { justify-content: space-between; gap: 8px; }
-.gallery-heading h2 { margin: 0; font: 580 30px/1.15 var(--luka-font-serif); }
-.close {
-  border: none;
-  border-radius: 50%;
-  background: none;
-  height: 38px;
-  width: 38px;
-  justify-content: center;
-}
-.guide { margin: 4px 0 16px; color: var(--luka-secondary); }
-.choices { gap: 8px; margin-bottom: 20px; }
-.choices button[aria-pressed="true"] {
-  border-color: var(--luka-accent);
-  color: var(--luka-accent-text);
-  background-color: var(--luka-accent-soft);
-}
-.comparison {
-  display: grid;
-  grid-template-columns: 1fr 3fr;
-  gap: 14px 24px;
-  align-items: center;
-}
-figure { margin: 0; }
-.reference { grid-row: span 2; }
-figcaption { font-size: 14px; font-weight: 560; margin-bottom: 6px; }
-figure:last-child figcaption { color: var(--luka-accent-text); }
-figure img { display: block; width: 100%; height: auto; border-radius: 6px; }
-.credit { color: var(--luka-secondary); font-size: 14px; margin: 18px 0 0; }
-body.theme-luka .credit a { margin-left: 6px; text-decoration: underline; text-underline-offset: 3px; }
 
 @media (max-width: 900px) {
   body.theme-luka .profile-card {
@@ -215,15 +164,6 @@ body.theme-luka .credit a { margin-left: 6px; text-decoration: underline; text-u
   article h3 { font-size: 21px; }
   .paper-title { font-size: 16px; text-wrap: pretty; }
   .action { min-height: 44px; }
-  dialog { width: min(95vw, 485px); }
-  .gallery { padding: 18px; }
-  .gallery-heading h2 { font-size: 26px; }
-  .gallery .guide { line-height: 1.45; }
-  .choices { gap: 6px; margin-bottom: 14px; }
-  .choices button { font-size: 13px; line-height: 1.25; flex: 1; padding: 6px 3px; min-height: 46px; }
-  .comparison { grid-template-columns: 1fr; gap: 10px; }
-  .reference { grid-row: auto; display: flex; gap: 14px; align-items: center; }
-  .reference img { width: 66px; order: -1; }
 }
 @media (max-width: 379px) {
   body.theme-luka .nav-left a { font-size: 18px; }
@@ -236,7 +176,7 @@ body.theme-luka .credit a { margin-left: 6px; text-decoration: underline; text-u
   body.theme-luka, body.theme-luka * { transition: none !important; }
 }
 @media print {
-  .top-nav, button, dialog, .skip { display: none !important; }
+  .top-nav, button, .skip { display: none !important; }
   body.theme-luka .sidebar { position: static; padding: 0; height: auto; }
   body.theme-luka .content { margin: 0; padding-top: 0; }
   article { break-inside: avoid; }
