@@ -13,7 +13,7 @@
 
 Each WebP is the input image for the matching MP4. The player replays generated frames. Drag the diagram or timeline to select a frame, or use the arrow keys on the timeline. When replacing a clip, set its frame count in `data-frames` and select the motion in `data-path`.
 
-`geotrek/camera.js` draws the camera and `geotrek/clips.js` synchronizes it with the video. **Target path** shows the requested motion. Both pans turn 0.375° per frame interval for 80 intervals. The fireplace camera travels backward for 40 intervals and retraces its path for 40. **Path sketch** illustrates the meadow, lounge and dining room clips, for which matching frame-by-frame poses were unavailable. The percentage indicates playback progress.
+`geotrek/camera.js` draws the camera and `geotrek/clips.js` synchronizes it with the video. **Target path** shows the requested motion. Both pans turn 0.375° per frame interval for 80 intervals. The fireplace camera travels backward for 40 intervals and retraces its path for 40. **Path sketch** illustrates the meadow, lounge and dining room clips, for which matching frame-by-frame poses were unavailable.
 
 ## Preview and publish
 

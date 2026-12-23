@@ -84,7 +84,7 @@ class CameraPlot {
       ctx.fill();
     }
 
-    // The middle of the pan faces up the plot. The yaw readout is relative to frame one.
+    // The middle of the pan faces up the plot.
     function pose(u) {
       if (pan) return [0, 0, sign * (u - 0.5) * 30 * rad];
       if (path === 'orbit') {

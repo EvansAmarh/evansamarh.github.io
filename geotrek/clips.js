@@ -14,7 +14,6 @@
   let visible = false;
   let resume = !motion.matches && !navigator.connection?.saveData;
   let pending = null;
-  const number = n => String(n).padStart(3, '0');
   const clamp = n => Math.min(count - 1, Math.max(0, n));
 
   function label(button, text) {
@@ -26,21 +25,12 @@
     if (index === frame) return;
     frame = index;
     const t = frame / (count - 1);
-    const progress = Math.round(100*t) + '%';
-    let pose;
-    if (plot.pan) {
-      const angle = (30*t).toFixed(1);
-      pose = 'Yaw ' + (frame ? (plot.sign === 1 ? '+' : '−') : '') + angle + '°';
-    } else if (plot.path === 'return') {
-      pose = frame === 0 ? 'Start' : t < 0.5 ? 'Pull back' : t === 0.5 ? 'Turnaround' : t < 1 ? 'Return' : 'Start pose';
-    } else {
-      pose = progress;
+    if (plot.path === 'return') {
+      byId('direction').textContent = t < 0.5 ? 'Pull back' : t === 0.5 ? 'Turnaround' : 'Return';
     }
-    byId('pose').textContent = pose;
-    byId('current').textContent = number(frame+1);
     seek.value = frame;
     seek.style.setProperty('--played', 100*t + '%');
-    seek.setAttribute('aria-valuetext', 'Frame ' + (frame+1) + ' of ' + count + ', ' + pose);
+    seek.setAttribute('aria-valuetext', Math.round(100*t) + '%');
     plot.update(t);
   }
 
@@ -172,7 +162,7 @@
     const path = link.dataset.path;
     count = Number(link.dataset.frames);
     seek.max = count - 1;
-    byId('total').textContent = number(count);
+    byId('direction').textContent = '';
     const move = link.querySelector('span').textContent;
     byId('move').textContent = move;
     plot.select(path, move);

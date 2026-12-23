@@ -83,7 +83,7 @@
 }
 .drag-hint svg { width: 17px; height: 17px; }
 .shot-label, .path-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
-#pose { font-size: .94em; color: var(--peach); font-variant-numeric: tabular-nums; }
+#direction { font-size: .94em; color: var(--peach); }
 .transport {
   padding: 6px 11px;
   border-top: 1px solid #ffffff1f;
@@ -108,7 +108,7 @@
 #backward svg, #forward svg { width: 16px; height: 16px; }
 #play:not(.playing) .pause-icon, #play.playing .play-icon,
 .player:not(.is-full) .shrink-icon, .is-full .expand-icon { display: none; }
-.scrubber { flex: 1; min-width: 32px; padding: 0 20px 0 14px; }
+.scrubber { flex: 1; min-width: 32px; padding-inline: 14px; }
 #seek {
   display: block;
   width: 100%;
@@ -129,9 +129,7 @@
   box-shadow: 0 0 0 2px #181b1d66;
 }
 #seek::-moz-range-thumb { width: 11px; height: 11px; border: none; border-radius: 50%; background: var(--peach); }
-.counter { font-size: 13px; font-variant-numeric: tabular-nums; color: #b4b7b9; white-space: nowrap; }
-#current { color: #fff; }
-#speed { font-size: 14px; font-weight: 550; width: 54px; margin: 0 5px 0 10px; }
+#speed { font-size: 14px; font-weight: 550; width: 54px; margin-right: 5px; }
 html.player-open { overflow: hidden; }
 .player.is-full {
   display: flex;
@@ -324,7 +322,6 @@ body.theme-luka .zoomed .canvas img {
   .transport button { width: clamp(30px, 9vw, 38px); }
   .scrubber { padding-inline: 7px 10px; }
   #speed { width: 44px; font-size: 12px; margin: 0 0 0 3px; }
-  .counter { font-size: 11px; }
   .shot-label, .path-head { padding: 7px 10px; font-size: 12px; }
   .shot-label { padding-bottom: 20px; }
   .path-head { gap: 2px; }
@@ -356,7 +353,6 @@ body.theme-luka .zoomed .canvas img {
   body.theme-luka .scenes a { font-size: 12px; }
 }
 @media (max-width: 370px) {
-  #backward, #forward { display: none; }
   .path-head { font-size: 10px; }
   body.theme-luka .scenes a { font-size: 11px; }
 }
