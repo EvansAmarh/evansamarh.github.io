@@ -112,7 +112,7 @@ body.theme-luka .top-nav {
 }
 
 body.theme-luka .nav-container {
-  max-width: 1120px;
+  max-width: 1160px;
   width: 100%;
   display: flex;
   justify-content: space-between;
@@ -177,7 +177,7 @@ body.theme-luka .nav-right .theme-toggle:hover {
 
 /* --- Wrapper: two-column layout --- */
 body.theme-luka .wrapper {
-  max-width: 1120px;
+  max-width: 1160px;
   width: 100%;
   margin: 0 auto;
   display: flex;
@@ -190,7 +190,7 @@ body.theme-luka .sidebar {
   width: 320px;
   flex-shrink: 0;
   position: fixed;
-  left: max(0px, calc(50% - 560px)); /* 560px = half of the 1120px wrapper */
+  left: max(0px, calc(50% - 580px)); /* Half the wrapper width */
   top: 68px;
   height: calc(100vh - 68px);
   overflow-y: auto;
@@ -198,7 +198,7 @@ body.theme-luka .sidebar {
   text-align: center;
   box-sizing: border-box;
   --sidebar-squeeze: clamp(0px, 730px - 100vh, 170px);
-  padding: calc(72px - var(--sidebar-squeeze) * 0.25) 0 calc(24px - var(--sidebar-squeeze) * 0.08);
+  padding: calc(60px - var(--sidebar-squeeze) * 0.20) 0 calc(24px - var(--sidebar-squeeze) * 0.08);
   z-index: 100;
 }
 
@@ -207,7 +207,7 @@ body.theme-luka .sidebar::-webkit-scrollbar {
 }
 
 body.theme-luka .profile-card {
-  padding: 0 14px;
+  padding: 0 20px;
   box-sizing: border-box;
 }
 
@@ -217,8 +217,8 @@ body.theme-luka .image.avatar {
 }
 
 body.theme-luka .image.avatar img {
-  width: calc(212px - var(--sidebar-squeeze) * 0.35);
-  height: calc(212px - var(--sidebar-squeeze) * 0.35);
+  width: calc(182px - var(--sidebar-squeeze) * 0.24);
+  height: calc(182px - var(--sidebar-squeeze) * 0.24);
   border-radius: 50%;
   display: block;
   margin: 0 auto;
@@ -227,9 +227,9 @@ body.theme-luka .image.avatar img {
 
 body.theme-luka .site-name {
   font-family: var(--luka-font-serif);
-  font-size: 34px;
-  font-weight: 540;
-  letter-spacing: -0.028em;
+  font-size: 36px;
+  font-weight: 560;
+  letter-spacing: 0.01em;
   color: var(--luka-heading);
   margin: 0;
   line-height: 1.15;
@@ -239,21 +239,21 @@ body.theme-luka .site-tagline {
   font-size: 16px;
   line-height: 1.65;
   color: var(--luka-secondary);
-  margin: 14px 0 22px;
+  margin: 7px 0 0;
 }
 
 /* --- Main Content: right column --- */
 body.theme-luka .content {
   flex: 1;
   min-width: 0;
-  padding: calc(136px - clamp(0px, 730px - 100vh, 170px) * 0.25) 40px 40px 68px;
+  padding: calc(124px - clamp(0px, 730px - 100vh, 170px) * 0.2) 40px 20px 40px;
   box-sizing: border-box;
   margin-left: 320px; /* room for the fixed sidebar */
 }
 
 /* --- Sections --- */
 body.theme-luka .section {
-  margin-bottom: 52px;
+  margin-bottom: 40px;
   scroll-margin-top: 96px;
 }
 
@@ -264,8 +264,8 @@ body.theme-luka .section-title {
   letter-spacing: -0.01em;
   line-height: 1.25;
   color: var(--luka-heading);
-  margin: 0 0 26px;
-  padding-bottom: 16px;
+  margin: 0 0 20px;
+  padding-bottom: 10px;
   border-bottom: 1px solid var(--luka-hairline);
 }
 
@@ -316,8 +316,8 @@ body.theme-luka .project-head {
   }
 
   body.theme-luka .image.avatar img {
-    width: 140px;
-    height: 140px;
+    width: 124px;
+    height: 124px;
   }
 
   body.theme-luka .content {
