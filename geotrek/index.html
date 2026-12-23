@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>GeoTrek</title>
-  <meta name="description" content="GeoTrek generates video from a single image and a 3D camera path. Watch four generated scenes and explore the model’s training and architecture.">
+  <meta name="description" content="GeoTrek generates video from a single image and a 3D camera path. Watch six generated scenes and explore the model’s training and architecture.">
   <meta name="referrer" content="no-referrer">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#faf9f7">
@@ -13,7 +13,7 @@
   <link rel="icon" type="image/svg+xml" href="../assets/emblem.svg">
   <meta property="og:type" content="website">
   <meta property="og:title" content="GeoTrek">
-  <meta property="og:description" content="GeoTrek generates video from a single image and a 3D camera path. Watch four generated scenes and explore the model’s training and architecture.">
+  <meta property="og:description" content="GeoTrek generates video from a single image and a 3D camera path. Watch six generated scenes and explore the model’s training and architecture.">
   <meta property="og:url" content="https://lich226.github.io/geotrek/">
   <meta property="og:image" content="https://lich226.github.io/assets/emblem.png">
   <meta property="og:image:width" content="600">
@@ -32,7 +32,7 @@
   <link rel="preload" href="../assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../assets/css/theme-luka.css?v=2">
   <link rel="stylesheet" href="../assets/css/projects.css?v=7">
-  <link rel="stylesheet" href="project.css?v=4">
+  <link rel="stylesheet" href="project.css?v=5">
   <script src="../assets/js/theme.js" defer></script>
   <script src="clips.js" defer></script>
   <script src="viewer.js?v=2" defer></script>
@@ -85,70 +85,95 @@
           <img src="clips/meadow.webp" width="640" height="360" alt="">
           <span>Meadow<small>Pass a lone tree</small></span>
         </a>
-        <a href="clips/kitchen.mp4" aria-controls="clip"
-           data-description="The camera moves past the countertop toward the oven and an open doorway.">
-          <img src="clips/kitchen.webp" width="640" height="360" alt="">
-          <span>Kitchen<small>Move forward</small></span>
+        <a href="clips/fireplace.mp4" aria-controls="clip"
+           data-description="The camera pulls back from a fireplace, then returns to the original viewpoint.">
+          <img src="clips/fireplace.webp" width="512" height="288" alt="">
+          <span>Fireplace<small>Out and back</small></span>
+        </a>
+        <a href="clips/lounge.mp4" aria-controls="clip"
+           data-description="The camera moves forward toward a white sofa in a bright living room.">
+          <img src="clips/lounge.webp" width="640" height="360" alt="">
+          <span>Lounge<small>Approach the sofa</small></span>
+        </a>
+        <a href="clips/dining.mp4" aria-controls="clip"
+           data-description="The view turns from a grey sofa toward a dining table beneath a chandelier.">
+          <img src="clips/dining.webp" width="640" height="360" alt="">
+          <span>Dining room<small>Turn toward the table</small></span>
         </a>
       </div>
     </section>
 
     <section class="figures" aria-label="Paper figures">
-      <figure>
+      <figure id="figure-1">
         <img src="figures/generation.webp" width="2560" height="1502" loading="lazy"
-             alt="Each row pairs an input image and a camera trajectory with four generated frames. The scenes show a tree in a meadow, a sunlit living room, a mountain range and a kitchen.">
+             alt="Four rows pair an input image and camera trajectory with generated views of a meadow, a sunroom, a mountain range and an indoor scene.">
         <figcaption>
-          <a href="figures/generation.webp" aria-label="Enlarge Camera-controlled video generation">
-            <span>Camera-controlled video generation</span>
+          <a href="figures/generation.webp" aria-label="Enlarge figure 1. Camera controlled video generation with GeoTrek.">
+            <span><b>Figure 1.</b> Camera controlled video generation with GeoTrek.</span>
             <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg>
           </a>
+          <p>Starting from a single input image and a user specified 3D camera command, GeoTrek generates a video that follows the camera trajectory while maintaining scene consistency. For each example, we show the input image, camera trajectory, and representative generated frames.</p>
         </figcaption>
       </figure>
 
-      <div class="method">
-        <h2>How it works</h2>
-        <p>During training, GeoTrek checks each new video segment against the requested camera path and the 3D geometry of earlier views. Once trained, it can generate video without reconstructing the scene in 3D.</p>
-      </div>
-
-      <figure>
-        <img src="figures/architecture.webp" width="2740" height="1246" loading="lazy"
-             alt="Diagram of the two stages of Streaming Latent2Geometry adapter training, GeoPO training with cached history, and autoregressive video generation.">
-        <figcaption>
-          <a href="figures/architecture.webp" aria-label="Enlarge GeoTrek architecture">
-            <span>GeoTrek architecture</span>
-            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg>
-          </a>
-        </figcaption>
-      </figure>
-
-      <figure class="paired">
+      <figure id="figure-2" class="side">
         <img src="figures/geometry.webp" width="1673" height="1680" loading="lazy"
-             alt="GeoTrek reuses a shared history to optimize the current video chunk. The L2G adapter maps video latents directly to the geometry decoder.">
+             alt="Diagram comparing full sequence optimization with current chunk optimization, and RGB decoding with the L2G adapter.">
         <figcaption>
-          <a href="figures/geometry.webp" aria-label="Enlarge Optimization and geometry readout">
-            <span>Optimization and geometry readout</span>
+          <a href="figures/geometry.webp" aria-label="Enlarge figure 2. Comparison with existing methods.">
+            <span><b>Figure 2.</b> Comparison with existing methods.</span>
             <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg>
           </a>
+          <p><strong>(a) Optimization Granularity.</strong> GeoPO reuses a shared history and focuses sampling, reward evaluation, and policy updates on the current chunk rather than a complete future sequence.</p>
+          <p><strong>(b) Geometry Readout.</strong> The L2G adapter maps fully denoised video latents directly to geometric features, bypassing intermediate RGB decoding and encoding before geometry prediction.</p>
         </figcaption>
       </figure>
 
-      <figure class="paired">
+      <figure id="figure-3">
+        <img src="figures/architecture.webp" width="2740" height="1246" loading="lazy"
+             alt="The architecture connects the L2G adapter, GeoPO training with cached history and autoregressive video generation.">
+        <figcaption>
+          <a href="figures/architecture.webp" aria-label="Enlarge figure 3. GeoTrek architecture overview.">
+            <span><b>Figure 3.</b> GeoTrek architecture overview.</span>
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg>
+          </a>
+          <p><strong>(a) Streaming Latent2Geometry Adapter Two Stage Training.</strong> First, the adapter maps Wan video latents to student tokens and aligns them with ViGeo teacher tokens using <i>L</i><sub>align</sub>. Second, we refine the adapter with the geometric supervision loss <i>L</i><sub>geo</sub> so that its features support prediction of depth, surface normals, 3D point maps, and camera poses.</p>
+          <p><strong>(b) GeoPO training.</strong> Given a shared imperfect history and target camera commands, we sample multiple candidate chunks while reusing cached generation and geometry states. Rewards for camera control, consistency with historical renderings, and visual quality are combined to update the AR model thereby enabling it to learn to correct errors in its perturbed history. See Sec.&nbsp;3.3 for details.</p>
+          <p><strong>(c) Autoregressive inference.</strong> The optimized model produces successive video chunks conditioned on the initial image, camera commands, and previously generated chunks.</p>
+        </figcaption>
+      </figure>
+
+      <figure id="figure-4" class="side">
         <img src="figures/geopo.webp" width="1509" height="1680" loading="lazy"
-             alt="Sampled prediction errors perturb the history. GeoPO scores the next chunk on camera motion, consistency with earlier views and visual quality.">
+             alt="An error bank perturbs the input history. Three rewards guide the generation of the next video chunk.">
         <figcaption>
-          <a href="figures/geopo.webp" aria-label="Enlarge GeoPO training and rewards">
-            <span>GeoPO training and rewards</span>
+          <a href="figures/geopo.webp" aria-label="Enlarge figure 4. History error injection and reward design in GeoPO.">
+            <span><b>Figure 4.</b> History error injection and reward design in GeoPO.</span>
             <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg>
           </a>
+          <p><strong>(a) History Error Injection.</strong> The model’s prediction residuals are stored in an error bank. We sample residuals from the bank and add them to ground truth history latents to construct perturbed histories.</p>
+          <p><strong>(b) GeoPO Reward Design.</strong> Camera following, consistency with unperturbed history renderings, and visual quality rewards jointly guide group relative updates to the current chunk.</p>
         </figcaption>
       </figure>
 
-      <figure>
+      <figure id="figure-5">
         <img src="figures/indoor.webp" width="2840" height="1260" loading="lazy"
-             alt="Frames 20 through 160 of an indoor camera path. Rows show Spatia, LingBot, EasyAnimate, Voyager, PPMem, GeoTrek and the ground truth video.">
+             alt="Frames 20 through 160 along a hallway. Rows show Spatia, LingBot, EasyAnimate, Voyager, PPMem, GeoTrek and the ground truth video.">
         <figcaption>
-          <a href="figures/indoor.webp" aria-label="Enlarge indoor exploration comparison">
-            <span>Qualitative comparison of indoor exploration</span>
+          <a href="figures/indoor.webp" aria-label="Enlarge figure 5. Qualitative comparison of indoor exploration.">
+            <span><b>Figure 5.</b> Qualitative comparison of indoor exploration.</span>
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg>
+          </a>
+          <p>As the camera moves to new viewpoints along the target trajectory, GeoTrek better preserves the room layout shown in the initial image.</p>
+        </figcaption>
+      </figure>
+
+      <figure id="figure-9">
+        <img src="figures/sofa.webp" width="2840" height="1260" loading="lazy"
+             alt="As the camera approaches a white sofa, the rows compare six models and the recorded video at eight points along the path.">
+        <figcaption>
+          <a href="figures/sofa.webp" aria-label="Enlarge figure 9. Approaching a sofa in a living room.">
+            <span><b>Figure 9.</b> Approaching a sofa in a living room.</span>
             <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg>
           </a>
         </figcaption>
