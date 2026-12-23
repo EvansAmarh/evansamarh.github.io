@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Video Generation &amp; World Models · Visual Research</title>
+  <meta name="description" content="Research on visual consistency in generated video. Explore GeoTrek and compare video virtual try-on results from TexTailor.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f8faff">
+  <meta name="referrer" content="no-referrer">
+  <link rel="canonical" href="https://lich226.github.io/">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <script>
+    try {
+      if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="style.css">
+  <script src="research.js" defer></script>
+</head>
+<body id="overview">
+  <a class="skip" href="#projects">Skip to projects</a>
+  <header>
+    <nav class="wrap" aria-label="Main">
+      <a href="#overview" class="brand"><img src="assets/mark.svg" width="36" height="36" alt="">Visual Research</a>
+      <div class="menu">
+        <a class="nav-link" href="#overview" aria-current="location">Overview</a>
+        <a class="nav-link" href="#projects">Projects</a>
+        <button class="icon-button theme" type="button" aria-label="Switch to dark mode" hidden>
+          <svg class="moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.8 13.3A9 9 0 0 1 10.7 3.2a9 9 0 1 0 10.1 10.1Z"/></svg>
+          <svg class="sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <section class="intro" aria-labelledby="title">
+      <div class="copy">
+        <p class="eyebrow">Research Interests</p>
+        <h1 id="title">Video Generation<br><span>&amp; World Models</span></h1>
+        <p class="summary">I study how video models keep scenes and objects consistent as people move and viewpoints change.</p>
+      </div>
+      <canvas class="surface" width="960" height="610" aria-hidden="true"></canvas>
+    </section>
+
+    <section id="projects" aria-labelledby="projects-title">
+      <h2 id="projects-title">Featured Projects</h2>
+      <article id="geotrek" class="project">
+        <div class="visual terrain">
+          <img src="assets/landscape.svg" width="720" height="400" alt="Illustration of mountain peaks overlooking an alpine lake.">
+        </div>
+        <div class="info">
+          <h3>GeoTrek</h3>
+          <p>Can a video world model preserve the layout of a scene as the camera moves through it?</p>
+          <div class="actions">
+            <span class="pending"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Details coming soon</span>
+          </div>
+        </div>
+      </article>
+
+      <article id="textailor" class="project">
+        <div class="visual triptych" role="img" aria-label="A floral dress, the original video frame, and the virtual try-on result.">
+          <div><img src="assets/textailor/floral-garment.jpg" width="354" height="472" alt=""></div>
+          <div class="frame"><img src="assets/textailor/floral-input.jpg" width="1417" height="472" alt=""></div>
+          <div class="frame final"><img src="assets/textailor/floral-result.jpg" width="1417" height="472" alt=""></div>
+        </div>
+        <div class="info">
+          <div class="project-title"><h3>TexTailor</h3><span class="venue">arXiv 2026</span></div>
+          <p>TexTailor brings virtual try-on to video, preserving fabric textures and patterns as the wearer moves.</p>
+          <div class="actions">
+            <a class="button primary" href="https://arxiv.org/abs/2609.39335" target="_blank" rel="noopener noreferrer" aria-label="TexTailor paper on arXiv (opens in a new tab)">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M13.5 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-9.5L13.5 3Z"/><path d="M13 3v7h7M8 14h8m-8 3.5h5"/></svg>
+              Paper
+            </a>
+            <button class="button secondary results" type="button" aria-haspopup="dialog" aria-controls="examples" hidden>
+              <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="9.5" r="1.5"/><path d="m4 18 4.5-4 3.5 3 5-6 4 4"/></svg>
+              View results
+            </button>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <dialog id="examples" aria-labelledby="example-title">
+    <div class="gallery">
+      <div class="gallery-heading">
+        <h2 id="example-title">TexTailor results</h2>
+        <button class="icon-button close" type="button" aria-label="Close results" autofocus>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <p class="guide">Compare the same four frames before and after virtual try-on.</p>
+      <div class="choices" role="group" aria-label="Choose a garment">
+        <button type="button" data-example="floral" aria-pressed="true">Floral dress</button>
+        <button type="button" data-example="stripes" aria-pressed="false">Striped skirt</button>
+        <button type="button" data-example="leopard" aria-pressed="false">Leopard print</button>
+      </div>
+      <div class="comparison" aria-live="polite" aria-atomic="true">
+        <figure class="reference">
+          <figcaption>Garment</figcaption>
+          <img width="354" height="472" alt="">
+        </figure>
+        <figure class="source">
+          <figcaption>Original video</figcaption>
+          <img width="1417" height="472" alt="">
+        </figure>
+        <figure class="result">
+          <figcaption>TexTailor</figcaption>
+          <img width="1417" height="472" alt="">
+        </figure>
+      </div>
+      <p class="credit">Source <a href="https://arxiv.org/html/2609.39335v1#A1.F8" target="_blank" rel="noopener noreferrer">TexTailor, Figure 8</a></p>
+    </div>
+  </dialog>
+</body>
+</html>
