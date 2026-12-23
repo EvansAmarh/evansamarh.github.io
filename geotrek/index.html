@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>GeoTrek</title>
-  <meta name="description" content="GeoTrek generates video from a single image and a 3D camera path. Watch six generated scenes and explore the model’s training and architecture.">
+  <meta name="description" content="GeoTrek generates video from a single image and a 3D camera path. Scrub through six camera moves alongside the generated frames.">
   <meta name="referrer" content="no-referrer">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#faf9f7">
@@ -13,7 +13,7 @@
   <link rel="icon" type="image/svg+xml" href="../assets/emblem.svg">
   <meta property="og:type" content="website">
   <meta property="og:title" content="GeoTrek">
-  <meta property="og:description" content="GeoTrek generates video from a single image and a 3D camera path. Watch six generated scenes and explore the model’s training and architecture.">
+  <meta property="og:description" content="GeoTrek generates video from a single image and a 3D camera path. Scrub through six camera moves alongside the generated frames.">
   <meta property="og:url" content="https://lich226.github.io/geotrek/">
   <meta property="og:image" content="https://lich226.github.io/assets/emblem.png">
   <meta property="og:image:width" content="600">
@@ -32,9 +32,10 @@
   <link rel="preload" href="../assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../assets/css/theme-luka.css?v=2">
   <link rel="stylesheet" href="../assets/css/projects.css?v=7">
-  <link rel="stylesheet" href="project.css?v=5">
+  <link rel="stylesheet" href="project.css?v=6">
   <script src="../assets/js/theme.js" defer></script>
-  <script src="clips.js" defer></script>
+  <script src="camera.js" defer></script>
+  <script src="clips.js?v=2" defer></script>
   <script src="viewer.js?v=2" defer></script>
 </head>
 
@@ -60,45 +61,89 @@
   <main id="project">
     <header class="intro">
       <h1>Geo<span>Trek</span></h1>
-      <p>GeoTrek turns a single image into a video that follows a 3D camera path while preserving the layout of the scene.</p>
+      <p>GeoTrek follows a 3D camera path to generate new views from a single image.</p>
     </header>
 
-    <section class="examples" aria-label="Generated videos">
-      <video id="clip" width="640" height="360" controls muted playsinline preload="none"
-             src="clips/ridge.mp4" poster="clips/ridge.webp"
-             aria-label="The camera pans right across sunlit peaks, revealing a valley.">
-        <a href="clips/ridge.mp4">Watch the mountain video</a>
-      </video>
-      <div class="scenes" role="group" aria-label="Choose a scene">
-        <a href="clips/ridge.mp4" aria-controls="clip" aria-current="true"
+    <section class="examples" aria-label="Camera control">
+      <div class="player" id="player">
+        <div class="stage">
+          <div class="source" hidden>
+            <img id="source-image" src="clips/ridge.webp?v=2" width="640" height="360" alt="Ridgeline">
+            <span class="shot-label">Input image</span>
+          </div>
+          <div class="path" hidden>
+            <canvas id="path-plot" width="640" height="360" role="img"></canvas>
+            <div class="path-head">
+              <span id="path-label">Target path</span>
+              <span id="pose"></span>
+            </div>
+            <span class="drag-hint" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M2 12h20M7 7l-5 5 5 5m10-10 5 5-5 5"/></svg>Drag
+            </span>
+          </div>
+          <div class="output">
+            <video id="clip" width="640" height="360" controls muted playsinline preload="metadata"
+                   src="clips/ridge.mp4" poster="clips/ridge.webp?v=2"
+                   aria-label="The camera pans right across sunlit peaks, revealing a valley.">
+              <a href="clips/ridge.mp4">Watch the mountain video</a>
+            </video>
+            <span class="shot-label" hidden>Generated video<span id="move"></span></span>
+          </div>
+        </div>
+        <div class="transport" role="group" aria-label="Playback" hidden>
+          <button type="button" id="play" aria-label="Play" title="Play">
+            <svg class="play-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4a1 1 0 0 1 1.5-.86l13 8a1 1 0 0 1 0 1.72l-13 8A1 1 0 0 1 6 20Z"/></svg>
+            <svg class="pause-icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="4" width="5" height="16" rx="1"/><rect x="14" y="4" width="5" height="16" rx="1"/></svg>
+          </button>
+          <button type="button" id="backward" title="Previous frame" aria-label="Previous frame">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5v14M19 5 8.5 12 19 19Z"/></svg>
+          </button>
+          <button type="button" id="forward" title="Next frame" aria-label="Next frame">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M19 5v14M5 5l10.5 7L5 19Z"/></svg>
+          </button>
+          <div class="scrubber">
+            <input id="seek" type="range" min="0" max="80" value="0" aria-label="Camera path frame">
+          </div>
+          <span class="counter" aria-hidden="true"><span id="current">001</span> / <span id="total">081</span></span>
+          <button type="button" id="speed" title="Playback speed" aria-label="Playback speed, 1×">1×</button>
+          <button type="button" id="expand" aria-label="Full screen" title="Full screen">
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path class="expand-icon" d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5"/>
+              <path class="shrink-icon" d="M9 4v5H4m16 0h-5V4m0 16v-5h5M4 15h5v5"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div class="scenes" role="group" aria-label="Select a camera move">
+        <a href="clips/ridge.mp4" aria-controls="clip" aria-current="true" data-path="right" data-frames="81"
            data-description="The camera pans right across sunlit peaks, revealing a valley.">
-          <img src="clips/ridge.webp" width="640" height="360" alt="">
-          <span>Ridgeline<small>Pan right</small></span>
+          <img src="clips/ridge.webp?v=2" width="640" height="360" alt="Ridgeline">
+          <span>Pan right 30°</span>
         </a>
-        <a href="clips/sunroom.mp4" aria-controls="clip"
+        <a href="clips/sunroom.mp4" aria-controls="clip" data-path="left" data-frames="81"
            data-description="The view pans left past a dog asleep on the sofa and toward the garden.">
-          <img src="clips/sunroom.webp" width="640" height="360" alt="">
-          <span>Sunroom<small>Pan left</small></span>
+          <img src="clips/sunroom.webp?v=2" width="640" height="360" alt="Sunroom">
+          <span>Pan left 30°</span>
         </a>
-        <a href="clips/meadow.mp4" aria-controls="clip"
-           data-description="A solitary tree shifts across the frame as the grass moves in the breeze.">
-          <img src="clips/meadow.webp" width="640" height="360" alt="">
-          <span>Meadow<small>Pass a lone tree</small></span>
-        </a>
-        <a href="clips/fireplace.mp4" aria-controls="clip"
+        <a href="clips/fireplace.mp4" aria-controls="clip" data-path="return" data-frames="81"
            data-description="The camera pulls back from a fireplace, then returns to the original viewpoint.">
-          <img src="clips/fireplace.webp" width="512" height="288" alt="">
-          <span>Fireplace<small>Out and back</small></span>
+          <img src="clips/fireplace.webp?v=2" width="640" height="360" alt="Fireplace">
+          <span>Out and back</span>
         </a>
-        <a href="clips/lounge.mp4" aria-controls="clip"
+        <a href="clips/meadow.mp4" aria-controls="clip" data-path="orbit" data-frames="150"
+           data-description="The view arcs around a lone tree as the grass moves in the breeze.">
+          <img src="clips/meadow.webp?v=2" width="640" height="360" alt="Meadow">
+          <span>Orbit the tree</span>
+        </a>
+        <a href="clips/lounge.mp4" aria-controls="clip" data-path="push" data-frames="81"
            data-description="The camera moves forward toward a white sofa in a bright living room.">
-          <img src="clips/lounge.webp" width="640" height="360" alt="">
-          <span>Lounge<small>Approach the sofa</small></span>
+          <img src="clips/lounge.webp?v=2" width="640" height="360" alt="Lounge">
+          <span>Push in</span>
         </a>
-        <a href="clips/dining.mp4" aria-controls="clip"
-           data-description="The view turns from a grey sofa toward a dining table beneath a chandelier.">
-          <img src="clips/dining.webp" width="640" height="360" alt="">
-          <span>Dining room<small>Turn toward the table</small></span>
+        <a href="clips/dining.mp4" aria-controls="clip" data-path="pass" data-frames="81"
+           data-description="The camera moves past a grey sofa toward a dining table beneath a chandelier.">
+          <img src="clips/dining.webp?v=2" width="640" height="360" alt="Dining room">
+          <span>Pass the sofa</span>
         </a>
       </div>
     </section>
